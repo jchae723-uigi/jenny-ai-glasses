@@ -1,0 +1,43 @@
+
+이름: 제니 AI 안경 APK 만들기
+
+위에:
+ 워크플로우_dispatch:
+ 푸시:
+ 지점: [주요 ]
+
+직업:
+ 빌드:
+ 실행 중: 우분투-latest
+ 단계:
+ - 용도: actions/checkout@v4
+
+ - 용도: actions/setup-java@v4
+ 와 함께:
+ 배포: 테무린
+ 자바 버전: '17'
+
+ - 용도: 안드로이드 액션/setup-android@v3
+
+ - 이름: Android SDK 설치
+ 실행: 관리자 SDK "platforms;android-35" "빌드툴;35.0.0"
+
+ - 용도: gradle/actions/setup-gradle@v4
+ 와 함께:
+ 그래들 버전: '8.9'
+
+ - 이름: 프로젝트 추출
+ 달려.: |
+ 아카이브=$(find . -최대 깊이 1 -이름 '*CloudBuild.zip' -print -quit)
+ 테스트 -n "$Archive"
+ mkdir 추출
+ unzip -q "$ARCHive" -d 추출
+
+ - 이름: APK 구축
+ 작업 디렉토리: 추출/제니AIGlass
+ 실행: Gradle assembleDebug
+
+ - 용도: actions/upload-artifact@v4
+ 와 함께:
+ 이름: 제니AIGlasses-debug-apk
+ 경로: 추출됨/제니AIGlass/앱/빌드/출력/apk/디버그/앱-디버그.APK
